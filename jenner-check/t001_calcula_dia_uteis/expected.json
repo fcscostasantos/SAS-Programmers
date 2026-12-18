@@ -1,0 +1,20 @@
+{
+  "_captured_at": "2026-12-18T18:19:12.200701Z",
+  "_captured_run_id": "r_a73ac02df49c486da692bf0751e38401",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.PASCOA has 1 observations and 20 variables.",
+    "NOTE: The data set WORK.PASCOA_AUX has 5 observations and 7 variables.",
+    "NOTE: Table WORK.DIASANOTODOS_AUX01 created, with 100 rows and 7 columns.",
+    "NOTE: Table WORK.BASEFERIADOSFINAL created, with 100 rows and 6 columns."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

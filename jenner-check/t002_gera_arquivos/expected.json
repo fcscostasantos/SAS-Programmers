@@ -1,0 +1,19 @@
+{
+  "_captured_at": "2026-12-18T18:19:30.120234+00:00",
+  "_captured_run_id": "r_e6e5be856f3344ab8192a8a6ab832098",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.DADOS_COVID_202003 has 2 observations and 6 variables.",
+    "NOTE: There were 2 observations read from the data set WORK.DADOS_COVID_202003.",
+    "NOTE: \".\\dados_covid_202003.csv\" file was successfully created."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}
