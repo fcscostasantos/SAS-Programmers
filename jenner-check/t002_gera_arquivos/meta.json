@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_gera_arquivos",
+  "source_file": "Gera Arquivos.sas",
+  "source_blob_sha": "91b03a62abeb17ec6398ffd6f8e9bb667f2c60ae",
+  "source_commit": "d372083269648bba6e5af879eb691498a8095d15",
+  "notes": "Splits WHO COVID data into one dataset and CSV per month via a macro loop; the C:\\DadosCovid directory is rewritten to ./ and a six-row stand-in for WHO_COVID_19_GLOBAL_DATA is defined in autoexec.sas."
+}

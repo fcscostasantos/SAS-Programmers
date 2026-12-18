@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_calcula_dia_uteis",
+  "source_file": "Calcula Dia Uteis.sas",
+  "source_blob_sha": "0c91adb26d723f567cddd835f07047d6084025ff",
+  "source_commit": "d372083269648bba6e5af879eb691498a8095d15",
+  "notes": "Brazilian business-day calendar (Easter-derived holidays + fixed holidays); script byte-identical to upstream, autoexec only caps rows at 100."
+}

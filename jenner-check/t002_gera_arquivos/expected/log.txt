@@ -1,0 +1,252 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* small stand-in for the WHO_COVID_19_GLOBAL_DATA table the script reads */
+5          data WHO_COVID_19_GLOBAL_DATA;
+6          	length Country_code $2 Country $20 WHO_region $5;
+7          	input Date_reported :yymmdd10. Country_code $ Country $ WHO_region $ New_cases New_deaths;
+8          	format Date_reported yymmdd10.;
+9          datalines;
+16         ;
+17         run;
+
+NOTE: The data set WORK.WHO_COVID_19_GLOBAL_DATA has 6 observations and 6 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+18
+19         %let dir = .;
+20
+21         proc sql;
+22         	select anomes
+23         		  ,catt("dados_covid_",anomes) as nomeArq
+24         		  ,count(*) as qtde
+25         	into :an1- :an&sysmaxlong, :nArq1- :nArq&sysmaxlong, :qtde
+26         	from(
+27         		select distinct put(Date_reported,yymmn6.) as anomes
+28         		from WHO_COVID_19_GLOBAL_DATA
+29         	);
+NOTE: The query requires remerging summary statistics back with the original data.
+30         quit;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+31
+32         %macro geraBases;
+33         	%do i=1 %to &qtde;
+34         		data &&narq&i;
+35         			set WHO_COVID_19_GLOBAL_DATA;
+36         			if put(Date_reported,yymmn6.) = "&&an&i";
+37         		run;
+38         		proc export data=&&narq&i outfile="&dir\&&narq&i...csv" dbms=csv replace;
+39         	%end;
+40         %mend;
+41         %geraBases;
+
+NOTE: There were 6 observations read from the data set WORK.WHO_COVID_19_GLOBAL_DATA.
+NOTE: The data set WORK.DADOS_COVID_202001 has 2 observations and 6 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+42         /**********************************************************************
+43         *   PRODUCT:   SAS
+44         *   VERSION:   9.4
+45         *   CREATOR:   External File Interface
+46         *   DATE:      01JAN20
+47         *   DESC:      Generated SAS Datastep Code
+48         *   TEMPLATE SOURCE:  (None Specified.)
+49         ***********************************************************************/
+50            data _null_;
+51            %let _EFIERR_ = 0; /* set the ERROR detection macro variable */
+52            %let _EFIREC_ = 0;     /* clear export record count macro variable */
+53            file '.\dados_covid_202001.csv' delimiter=',' DSD DROPOVER lrecl=32767;
+54            if _n_ = 1 then        /* write column names or labels */
+55             do;
+56               put
+57                  "Country_code"
+58               ','
+59                  "Country"
+60               ','
+61                  "WHO_region"
+62               ','
+63                  "Date_reported"
+64               ','
+65                  "New_cases"
+66               ','
+67                  "New_deaths"
+68               ;
+69             end;
+70           set WORK.DADOS_COVID_202001 end=EFIEOD;
+71               format Country_code $2. ;
+72               format Country $20. ;
+73               format WHO_region $5. ;
+74               format Date_reported yymmdd10. ;
+75               format New_cases best12. ;
+76               format New_deaths best12. ;
+77             do;
+78               EFIOUT + 1;
+79               put Country_code $ @;
+80               put Country $ @;
+81               put WHO_region $ @;
+82               put Date_reported @;
+83               put New_cases @;
+84               put New_deaths ;
+85               ;
+86             end;
+87            if _ERROR_ then call symputx('_EFIERR_',1);  /* set ERROR detection macro variable */
+88            if EFIEOD then call symputx('_EFIREC_',EFIOUT);
+89            run;
+NOTE: 3 records were written to the file '.\dados_covid_202001.csv'.
+      The minimum record length was 29.
+      The maximum record length was 66.
+NOTE: There were 2 observations read from the data set WORK.DADOS_COVID_202001.
+2 records created in .\dados_covid_202001.csv from WORK.DADOS_COVID_202001.
+NOTE: ".\dados_covid_202001.csv" file was successfully created.
+NOTE: PROCEDURE EXPORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 6 observations read from the data set WORK.WHO_COVID_19_GLOBAL_DATA.
+NOTE: The data set WORK.DADOS_COVID_202002 has 2 observations and 6 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+90         /**********************************************************************
+91         *   PRODUCT:   SAS
+92         *   VERSION:   9.4
+93         *   CREATOR:   External File Interface
+94         *   DATE:      01JAN20
+95         *   DESC:      Generated SAS Datastep Code
+96         *   TEMPLATE SOURCE:  (None Specified.)
+97         ***********************************************************************/
+98            data _null_;
+99            %let _EFIERR_ = 0; /* set the ERROR detection macro variable */
+100           %let _EFIREC_ = 0;     /* clear export record count macro variable */
+101           file '.\dados_covid_202002.csv' delimiter=',' DSD DROPOVER lrecl=32767;
+102           if _n_ = 1 then        /* write column names or labels */
+103            do;
+104              put
+105                 "Country_code"
+106              ','
+107                 "Country"
+108              ','
+109                 "WHO_region"
+110              ','
+111                 "Date_reported"
+112              ','
+113                 "New_cases"
+114              ','
+115                 "New_deaths"
+116              ;
+117            end;
+118          set WORK.DADOS_COVID_202002 end=EFIEOD;
+119              format Country_code $2. ;
+120              format Country $20. ;
+121              format WHO_region $5. ;
+122              format Date_reported yymmdd10. ;
+123              format New_cases best12. ;
+124              format New_deaths best12. ;
+125            do;
+126              EFIOUT + 1;
+127              put Country_code $ @;
+128              put Country $ @;
+129              put WHO_region $ @;
+130              put Date_reported @;
+131              put New_cases @;
+132              put New_deaths ;
+133              ;
+134            end;
+135           if _ERROR_ then call symputx('_EFIERR_',1);  /* set ERROR detection macro variable */
+136           if EFIEOD then call symputx('_EFIREC_',EFIOUT);
+137           run;
+NOTE: 3 records were written to the file '.\dados_covid_202002.csv'.
+      The minimum record length was 29.
+      The maximum record length was 66.
+NOTE: There were 2 observations read from the data set WORK.DADOS_COVID_202002.
+2 records created in .\dados_covid_202002.csv from WORK.DADOS_COVID_202002.
+NOTE: ".\dados_covid_202002.csv" file was successfully created.
+NOTE: PROCEDURE EXPORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 6 observations read from the data set WORK.WHO_COVID_19_GLOBAL_DATA.
+NOTE: The data set WORK.DADOS_COVID_202003 has 2 observations and 6 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+138
+139
+140        /**********************************************************************
+141        *   PRODUCT:   SAS
+142        *   VERSION:   9.4
+143        *   CREATOR:   External File Interface
+144        *   DATE:      01JAN20
+145        *   DESC:      Generated SAS Datastep Code
+146        *   TEMPLATE SOURCE:  (None Specified.)
+147        ***********************************************************************/
+148           data _null_;
+149           %let _EFIERR_ = 0; /* set the ERROR detection macro variable */
+150           %let _EFIREC_ = 0;     /* clear export record count macro variable */
+151           file '.\dados_covid_202003.csv' delimiter=',' DSD DROPOVER lrecl=32767;
+152           if _n_ = 1 then        /* write column names or labels */
+153            do;
+154              put
+155                 "Country_code"
+156              ','
+157                 "Country"
+158              ','
+159                 "WHO_region"
+160              ','
+161                 "Date_reported"
+162              ','
+163                 "New_cases"
+164              ','
+165                 "New_deaths"
+166              ;
+167            end;
+168          set WORK.DADOS_COVID_202003 end=EFIEOD;
+169              format Country_code $2. ;
+170              format Country $20. ;
+171              format WHO_region $5. ;
+172              format Date_reported yymmdd10. ;
+173              format New_cases best12. ;
+174              format New_deaths best12. ;
+175            do;
+176              EFIOUT + 1;
+177              put Country_code $ @;
+178              put Country $ @;
+179              put WHO_region $ @;
+180              put Date_reported @;
+181              put New_cases @;
+182              put New_deaths ;
+183              ;
+184            end;
+185           if _ERROR_ then call symputx('_EFIERR_',1);  /* set ERROR detection macro variable */
+186           if EFIEOD then call symputx('_EFIREC_',EFIOUT);
+187           run;
+NOTE: 3 records were written to the file '.\dados_covid_202003.csv'.
+      The minimum record length was 29.
+      The maximum record length was 66.
+NOTE: There were 2 observations read from the data set WORK.DADOS_COVID_202003.
+2 records created in .\dados_covid_202003.csv from WORK.DADOS_COVID_202003.
+NOTE: ".\dados_covid_202003.csv" file was successfully created.
+NOTE: PROCEDURE EXPORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

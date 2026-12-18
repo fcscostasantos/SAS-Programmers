@@ -1,0 +1,7 @@
+                                                   The Jenner System               18:19 Friday, December 18, 2026     1
+
+anomes  nomeArq                 qtde
+------------------------------------
+202001  dados_covid_202001         3
+202002  dados_covid_202002         3
+202003  dados_covid_202003         3
